@@ -1,0 +1,43 @@
+<!-- templates/sliders.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Noise Sliders</title>
+</head>
+<body>
+    <h1>Noise Adjustment</h1>
+    
+    <label for="noiseScale">Noise Scale:</label>
+    <input type="range" id="noiseScale" min="0.1" max="5.0" step="0.1" value="2">
+    <span id="noiseScaleValue">0.9</span><br><br>
+
+    <label for="noiseSpeed">Noise Speed:</label>
+    <input type="range" id="noiseSpeed" min="1" max="20" step="1" value="10">
+    <span id="noiseSpeedValue">9</span><br><br>
+
+    <script>
+        // const ws = new WebSocket(`ws://${window.location.host}/ws/controls`);
+
+
+                // // for nginex
+        const ws = new WebSocket(
+            (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws/controls"
+            );  
+
+        const scaleSlider = document.getElementById("noiseScale");
+        const speedSlider = document.getElementById("noiseSpeed");
+
+        scaleSlider.addEventListener("input", () => {
+            const val = parseFloat(scaleSlider.value);
+            document.getElementById("noiseScaleValue").innerText = val;
+            ws.send(JSON.stringify({ address: "/noise/scale", value: val }));
+        });
+
+        speedSlider.addEventListener("input", () => {
+            const val = parseInt(speedSlider.value);
+            document.getElementById("noiseSpeedValue").innerText = val;
+            ws.send(JSON.stringify({ address: "/noise/multiplier", value: val }));
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BGRA Stream Viewer</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: black;
+    }
+    img {
+      width: 100vw;
+      height: 100vh;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <img id="stream" src="" />
+<script>
+  const streamImg = document.getElementById("stream");
+  const socket = new WebSocket(
+    (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws"
+  );
+
+  socket.onopen = () => console.log("WebSocket stream connected.");
+  socket.onerror = (err) => console.error("WebSocket error:", err);
+  socket.onclose = () => console.warn("WebSocket stream disconnected.");
+
+  socket.onmessage = (event) => {
+    try {
+      const msg = JSON.parse(event.data);
+      if (msg.type === "image") {
+        streamImg.src = "data:image/jpeg;base64," + msg.data;
+      }
+    } catch (err) {
+      console.error("Failed to parse WebSocket message:", err);
+    }
+  };
+
+  // Click to fullscreen
+  document.body.addEventListener("click", () => {
+    document.documentElement.requestFullscreen().catch(console.warn);
+  });
+</script>
+</body>
+</html>

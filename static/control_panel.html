@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Control Panel</title>
+    <style>
+body {
+  margin: 0;
+  background: #0c0c0c;
+  font-family: 'Segoe UI', sans-serif;
+  color: #eee;
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#xy-container {
+  flex: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+}
+
+#xy-pad {
+  width: 90%;
+  height: auto;
+  max-height: 90vh;
+  aspect-ratio: 2/3;
+  background: #222;
+  border: 1px solid #444;
+  touch-action: none;
+}
+
+#button-panel {
+  flex: 1;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: left;
+}
+
+.layer-button {
+  width: 100%;
+  max-height: auto;
+  /* max-width: 15rem;
+  height: 100px; */
+  background: #0c0c0c;
+  color: #ccc;
+  border: #0c0c0c ;
+  margin: 0.1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  touch-action: manipulation;
+  position: relative;
+  overflow: hidden;
+}
+
+.layer-button:hover {
+  background: #333;
+}
+.layer-button.active-layer {
+  background: #7b7979 !important;
+  color: #ccc;
+  font-weight: bold;
+  border-radius: 5px;
+  border: #2d2c2c, 2px solid;
+}
+
+.layer-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: margin-left 0.3s ease;
+  max-height: auto;
+}
+
+.layer-arrow {
+  font-size: 2rem;
+  color: #383838;
+  margin-top: 6px;
+  /* margin-left: 5rem; */
+  user-select: none;
+  pointer-events: none;
+}
+
+.layer-lines {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: absolute;
+  top:0%;
+  bottom: 0%;
+  left: 0;
+  right: 0;
+  padding: 0 20%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.line {
+  width: 2px;
+  background-color: #555;
+  /* border-radius: 2px; */
+  height: 100%;
+  opacity: 0.8;
+}
+.arrow-h {
+  font-size: 1.5rem;
+  color: #555;
+  user-select: none;
+  line-height: 1;
+}
+    </style>
+</head>
+<body>
+    <!-- <h2>UNet Control Panel</h2> -->
+
+
+    <!-- <h3>UNet XY Control Pad (/xy)</h3> -->
+    <div id="xy-container">
+    <canvas id="xy-pad" width="850" height="1200"></canvas><br><br>
+    </div>
+
+    <!-- <h3>Select UNet Layer (/v20):</h3> -->
+<div id="button-panel">
+  <div class="layer-wrapper" style="margin-left: 2rem; max-width: 4rem; ", >
+    <button class="layer-button" style= "height: 15rem;" data-address="/v20" data-value="0">
+      
+      <div class="layer-lines">
+      <div class="line"></div>
+      <div class="arrow-h" style="font-size: 0.5rem" >→</div>
+      
+      <div class="line"></div>
+      <div class="arrow-h" style="font-size: 0.5rem" >→</div>
+      <div class="line"></div>
+      </div> </button>
+    <div class="layer-arrow" style="margin-left: 2.3rem;">↓</div>
+  </div>
+  <div class="layer-wrapper" style="margin-left: 4rem; max-width: 5rem;">
+    <button class="layer-button" style= "height: 10rem;" data-address="/v20" data-value="1">
+    
+    <div class="layer-lines" >
+      <div class="line" style= "width: 2px;"></div>
+      <div class="arrow-h" style="font-size: 0.5rem">→</div>
+      <div class="line" style= "width: 4px;"></div>
+      <div class="arrow-h" style="font-size: 0.5rem">→</div>
+      <div class="line" style= "width: 4px;"></div>
+      </div>
+      
+    </button>
+    <div class="layer-arrow" style="margin-left: 2.8rem;">↓</div>
+  </div>
+  <div class="layer-wrapper" style="margin-left: 6.4rem; max-width: 7rem;">
+    <button class="layer-button" style= "height: 4rem;" data-address="/v20" data-value="2">
+      
+      <div class="layer-lines">
+      <div class="line" style= "width: 4px;"></div>
+      <div class="arrow-h" style="font-size: 1rem">→</div>
+      <div class="line" style= "width: 8px;"></div>
+      <div class="arrow-h" style="font-size: 1rem">→</div>
+      <div class="line" style= "width: 8px;"></div>
+      </div>
+    </button>
+    <div class="layer-arrow" style="margin-left: 3.9rem;">↓</div>
+  </div>
+  <div class="layer-wrapper" style="margin-left:8.7rem; max-width: 15rem;">
+    <button class="layer-button" style= "height: 2.4rem;" data-address="/v20" data-value="3">
+ 
+      <div class="layer-lines">
+      <div class="line" style= "width: 8px;"></div>
+      <div class="arrow-h" >→</div>
+      <div class="line" style= "width: 32px;"></div>
+      <div class="arrow-h" >→</div>
+      <div class="line" style= "width: 32px;"></div>
+      </div>
+    </button>
+
+  </div>
+</div>
+
+    <script>
+        // const wsProtocol = location.protocol === "https:" ? "wss://" : "ws://";   ////to run locally 
+        //   const ws = new WebSocket(wsProtocol + location.hostname + ":8765");   
+
+        // // for nginex
+        const ws = new WebSocket(
+            (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws/controls"
+            );  
+
+
+
+
+        ws.onmessage = event => {
+            const data = JSON.parse(event.data);
+            const now = Date.now();
+            console.log(`[${now}] Received ${data.address} = ${data.value}`);
+        };
+
+       ws.onopen = () => console.log("WebSocket connection established.");
+
+        function sendOSC(address, value) {
+            const now = Date.now();
+            console.log(`[${now}] Sending ${address} = ${value}`);
+            ws.send(JSON.stringify({ address, value }));
+        }
+
+
+        // Handle buttons
+        document.querySelectorAll("button[data-value]").forEach(button => {
+            button.addEventListener("mousedown", e => {
+                e.preventDefault();
+                const address = e.currentTarget.dataset.address;
+                const value = parseFloat(e.currentTarget.dataset.value);
+                       sendOSC(address, value);
+
+                // Update button states
+                document.querySelectorAll(".layer-button").forEach(btn => {
+                btn.classList.remove("active-layer");
+              });
+                   e.currentTarget.classList.add("active-layer");
+            });
+        });
+        
+
+        // XY Pad
+        const canvas = document.getElementById("xy-pad");
+        canvas.addEventListener("mousedown", sendXY);
+        canvas.addEventListener("touchstart", e => sendXY(e.touches[0]));
+
+        function sendXY(e) {
+            const rect = canvas.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width).toFixed(3);
+            const y = (1 - (e.clientY - rect.top) / rect.height).toFixed(3);
+
+            sendOSC("/xy", [parseFloat(x), parseFloat(y)]);
+        }
+    </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,16 @@
+opencv-python
+python-osc
+scipy
+kornia
+python-osc
+matplotlib
+peft
+pandas
+numpy==1.26.4
+fastapi
+uvicorn[standard]
+websockets
+scikit-learn
+joblib
+pillow
+
